@@ -1,0 +1,38 @@
+name: AI Code Review
+
+on:
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.10"
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+
+      - name: Run static analysis
+        run: python scripts/static_analysis.py
+
+      - name: Run AI review
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python scripts/ai_review.py scripts/static_analysis.py
+
+      - name: Generate report
+        run: python scripts/report_generator.py
+
+      - name: Upload Report
+        uses: actions/upload-artifact@v3
+        with:
+          name: review-report
+          path: final_report.md

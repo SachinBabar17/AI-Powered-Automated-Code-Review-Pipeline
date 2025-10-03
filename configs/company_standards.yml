@@ -1,0 +1,18 @@
+# Company-specific coding standards (example)
+style:
+  max-line-length: 100
+  require-docstrings: true
+  enforce-logging: true
+  forbid-print: true
+
+naming:
+  variable_case: snake_case
+  function_case: snake_case
+  class_case: PascalCase
+
+security:
+  forbid-exec-eval: true
+  sql-parameterize: true
+
+templates:
+  require-module-header: true

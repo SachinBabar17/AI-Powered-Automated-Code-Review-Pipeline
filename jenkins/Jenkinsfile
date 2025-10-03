@@ -1,0 +1,26 @@
+pipeline {
+    agent { dockerfile true }
+    stages {
+        stage('Static Analysis') {
+            steps {
+                sh 'python scripts/static_analysis.py'
+            }
+        }
+        stage('AI Review') {
+            steps {
+                sh 'python scripts/ai_review.py scripts/static_analysis.py'
+            }
+        }
+        stage('Report') {
+            steps {
+                sh 'python scripts/report_generator.py'
+                archiveArtifacts artifacts: 'final_report.md', fingerprint: true
+            }
+        }
+    }
+    post {
+        always {
+            echo '✅ Code Review Pipeline Completed'
+        }
+    }
+}

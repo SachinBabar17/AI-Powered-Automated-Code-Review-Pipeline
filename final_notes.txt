@@ -1,0 +1,4 @@
+Notes:
+- Add your OPENAI_API_KEY to environment for AI review.
+- This is a lightweight prototype. Customize pylint/flake8 configs and company standards for production.
+- SonarQube integration and GitHub inline PR commenting are left as exercises—APIs and tokens required.
